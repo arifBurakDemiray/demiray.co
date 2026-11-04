@@ -46,7 +46,7 @@
       </div>
     </div>
 
-    <div class="game-fade grid grid-cols-1 sm:grid-cols-2 gap-3" style="animation-delay: 0.5s;">
+    <div class="game-fade grid grid-cols-1 sm:grid-cols-3 gap-3" style="animation-delay: 0.5s;">
       <a :href="'mailto:' + email" class="border border-color rounded-lg p-4 hover:hover-bg transition-all duration-300 group">
         <h3 class="font-bold text-sm group-hover:color-bg transition-colors">Support</h3>
         <p class="text-xs opacity-60 group-hover:color-bg transition-colors">{{ email }}</p>
@@ -54,6 +54,10 @@
       <router-link to="/glyphloop/privacy" class="border border-color rounded-lg p-4 hover:hover-bg transition-all duration-300 group">
         <h3 class="font-bold text-sm group-hover:color-bg transition-colors">Privacy policy</h3>
         <p class="text-xs opacity-60 group-hover:color-bg transition-colors">What the game collects and your choices</p>
+      </router-link>
+      <router-link to="/glyphloop/terms" class="border border-color rounded-lg p-4 hover:hover-bg transition-all duration-300 group">
+        <h3 class="font-bold text-sm group-hover:color-bg transition-colors">Terms of service</h3>
+        <p class="text-xs opacity-60 group-hover:color-bg transition-colors">The rules for playing and buying</p>
       </router-link>
     </div>
   </div>

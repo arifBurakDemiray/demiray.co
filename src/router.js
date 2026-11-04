@@ -10,6 +10,7 @@ import AshglyphPrivacy from './pages/AshglyphPrivacy.vue';
 import Euxinos from './pages/Euxinos.vue';
 import Glyphloop from './pages/Glyphloop.vue';
 import GlyphloopPrivacy from './pages/GlyphloopPrivacy.vue';
+import GameTerms from './pages/GameTerms.vue';
 
 const routes = [
   { path: '/', name: 'Home', component: Home },
@@ -20,8 +21,10 @@ const routes = [
   { path: '/contact', name: 'Contact', component: Contact },
   { path: '/ashglyph', name: 'Ashglyph', component: Ashglyph, meta: { title: 'Ashglyph' } },
   { path: '/ashglyph/privacy', name: 'AshglyphPrivacy', component: AshglyphPrivacy, meta: { title: 'Ashglyph Privacy Policy' } },
+  { path: '/ashglyph/terms', name: 'AshglyphTerms', component: GameTerms, props: { slug: 'ashglyph' }, meta: { title: 'Ashglyph Terms of Service' } },
   { path: '/glyphloop', name: 'Glyphloop', component: Glyphloop, meta: { title: 'Glyphloop' } },
   { path: '/glyphloop/privacy', name: 'GlyphloopPrivacy', component: GlyphloopPrivacy, meta: { title: 'Glyphloop Privacy Policy' } },
+  { path: '/glyphloop/terms', name: 'GlyphloopTerms', component: GameTerms, props: { slug: 'glyphloop' }, meta: { title: 'Glyphloop Terms of Service' } },
   { path: '/euxinos', name: 'Euxinos', component: Euxinos, meta: { title: 'euxinos' } }
 ];
 
