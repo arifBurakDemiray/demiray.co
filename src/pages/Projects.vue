@@ -19,6 +19,7 @@
             v-if="project.url"
             :href="project.url"
             :target="project.url.startsWith('/') ? null : '_blank'"
+            @click="trackEvent('project_open', { project: project.title, kind: 'featured' })"
             class="text-xs color-d-s hover:hover-color transition-colors flex-shrink-0 ml-3"
           >View &rarr;</a>
         </div>
@@ -48,6 +49,7 @@
         :key="repo.name"
         :href="repo.url"
         target="_blank"
+        @click="trackEvent('project_open', { project: repo.name, kind: 'repo' })"
         class="border border-color rounded-lg p-4 hover:hover-bg transition-all duration-300 group proj-card"
         :style="{ animationDelay: (0.7 + i * 0.06) + 's' }"
       >
@@ -76,6 +78,8 @@
 </template>
 
 <script>
+import { trackEvent } from '../analytics';
+
 export default {
   name: 'ProjectsPage',
   data() {
@@ -132,6 +136,7 @@ export default {
     this.fetchRepos();
   },
   methods: {
+    trackEvent,
     async fetchRepos() {
       this.loadingRepos = true;
       try {

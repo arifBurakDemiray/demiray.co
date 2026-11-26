@@ -5,6 +5,7 @@
   >
     <a
       :href="linkGithub"
+      @click="trackEvent('contact_click', { channel: 'GitHub', page: 'home' })"
       :class="className"
       target="_blank"
     ><svg
@@ -21,6 +22,7 @@
       <path :d="githubData" /></svg></a>
     <a
       :href="linkLinkedin"
+      @click="trackEvent('contact_click', { channel: 'LinkedIn', page: 'home' })"
       :class="className"
       target="_blank"
     ><svg
@@ -37,6 +39,7 @@
       <path :d="linkedinData" /></svg></a>
     <a
       :href="linkMail"
+      @click="trackEvent('contact_click', { channel: 'Email', page: 'home' })"
       :class="className"
       target="_blank"
     ><svg
@@ -53,6 +56,7 @@
       <path :d="mailData" /></svg></a>
     <a
       :href="linkStackOverflow"
+      @click="trackEvent('contact_click', { channel: 'Stack Overflow', page: 'home' })"
       :class="className"
       target="_blank"
     ><svg
@@ -69,6 +73,7 @@
       <path :d="stackOverflowData" /></svg></a>
     <a
       :href="linkMedium"
+      @click="trackEvent('contact_click', { channel: 'Medium', page: 'home' })"
       :class="className"
       target="_blank"
     ><svg
@@ -86,6 +91,7 @@
     <a
       :href="linkInstagram
       "
+      @click="trackEvent('contact_click', { channel: 'Instagram', page: 'home' })"
       :class="className"
       target="_blank"
     ><svg
@@ -103,6 +109,7 @@
     <a
       :href="linkReddit
       "
+      @click="trackEvent('contact_click', { channel: 'Reddit', page: 'home' })"
       :class="className"
       target="_blank"
     ><svg
@@ -142,6 +149,7 @@
 <script>
 import Icons from '../assets/Icons.vue';
 import Popup from './Popup.vue';
+import { trackEvent } from '../analytics';
 export default {
   name: 'LinksComponent',
   components: {
@@ -171,6 +179,7 @@ export default {
     };
   },
   methods: {
+    trackEvent,
     togglePopup() {
       this.isOpen = !this.isOpen;
     }

@@ -15,13 +15,12 @@
       </p>
       <div class="flex flex-wrap gap-3 mb-10">
         <a
-          v-if="playLive"
           :href="playUrl"
           target="_blank"
+          @click="trackEvent('play_store_click', { game: 'ashglyph' })"
           rel="noopener"
           class="px-5 py-2.5 rounded-lg bg-two color-bg font-medium text-sm hover:opacity-90 transition-opacity"
         >Get it on Google Play</a>
-        <span v-else class="px-5 py-2.5 rounded-lg border border-color text-sm opacity-80">Coming soon to Google Play</span>
       </div>
     </div>
 
@@ -64,12 +63,13 @@
 </template>
 
 <script>
+import { trackEvent } from '../analytics';
+
 export default {
   name: 'AshglyphPage',
   data() {
     return {
       email: 'ashglyph.games@gmail.com',
-      playLive: false,
       playUrl: 'https://play.google.com/store/apps/details?id=com.ashglyph.game',
       features: [
         '7 bosses, each with its own chamber, moveset and second phase',
@@ -83,6 +83,9 @@ export default {
       ],
       screenshots: ['warden.jpg', 'seraph.jpg', 'berserker.jpg', 'market.jpg']
     };
+  },
+  methods: {
+    trackEvent
   }
 };
 </script>

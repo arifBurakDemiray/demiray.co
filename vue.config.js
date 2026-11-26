@@ -32,7 +32,7 @@ function apiMiddleware(name) {
 module.exports = {
   devServer: {
     setupMiddlewares(middlewares) {
-      middlewares.unshift(apiMiddleware('mal'));
+      middlewares.unshift(apiMiddleware('mal'), apiMiddleware('geo'));
       return middlewares;
     },
     proxy: {

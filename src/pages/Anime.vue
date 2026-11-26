@@ -19,7 +19,7 @@
         :class="activeTab === tab
           ? 'bg-two color-bg border-transparent'
           : 'border-color color-d-s hover:hover-bg hover:color-bg'"
-        @click="activeTab = tab"
+        @click="activeTab = tab; trackEvent('anime_filter', { list: tab, status: 'All' })"
       >{{ tab }} ({{ tab === 'anime' ? animeList.length : mangaList.length }})</button>
     </div>
 
@@ -44,7 +44,7 @@
         :class="selectedStatus === cat.key
           ? 'bg-two color-bg border-transparent font-bold'
           : 'border-color color-d-s hover:hover-bg hover:color-bg'"
-        @click="selectedStatus = cat.key"
+        @click="selectedStatus = cat.key; trackEvent('anime_filter', { list: activeTab, status: cat.label })"
       >{{ cat.label }} ({{ cat.count }})</button>
     </div>
 
@@ -114,6 +114,8 @@
 </template>
 
 <script>
+import { trackEvent } from '../analytics';
+
 const ANIME_STATUS = { 1: 'Watching', 2: 'Completed', 3: 'On Hold', 4: 'Dropped', 6: 'Plan to Watch' };
 const MANGA_STATUS = { 1: 'Reading', 2: 'Completed', 3: 'On Hold', 4: 'Dropped', 6: 'Plan to Read' };
 
@@ -186,6 +188,7 @@ export default {
     this.fetchData();
   },
   methods: {
+    trackEvent,
     async fetchData() {
       this.loading = true;
       try {

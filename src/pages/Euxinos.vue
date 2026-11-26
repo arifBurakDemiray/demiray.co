@@ -56,14 +56,14 @@ export default {
           path: '/ashglyph',
           icon: '/ashglyph-assets/icon.png',
           summary: 'A souls-like boss rush drawn entirely in glyphs.',
-          status: 'Android, coming soon to Google Play'
+          status: 'Android, on Google Play'
         },
         {
           title: 'Glyphloop',
           path: '/glyphloop',
           icon: '/glyphloop-assets/icon.png',
           summary: 'An endless loop puzzle drawn in glowing ASCII glyphs.',
-          status: 'Android, coming soon to Google Play'
+          status: 'Android, on Google Play'
         }
       ]
     };

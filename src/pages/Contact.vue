@@ -12,6 +12,7 @@
         :key="link.label"
         :href="link.url"
         target="_blank"
+        @click="trackEvent('contact_click', { channel: link.label, page: 'contact' })"
         class="border border-color rounded-lg p-4 hover:hover-bg transition-all duration-300 group flex items-center gap-3 contact-card"
         :style="{ animationDelay: (0.15 + i * 0.08) + 's' }"
       >
@@ -66,6 +67,8 @@
 </template>
 
 <script>
+import { trackEvent } from '../analytics';
+
 export default {
   name: 'ContactPage',
   data() {
@@ -81,12 +84,14 @@ export default {
     };
   },
   methods: {
+    trackEvent,
     handleSubmit() {
       const subject = encodeURIComponent(`Message from ${this.form.name}`);
       const body = encodeURIComponent(
         `From: ${this.form.name} (${this.form.email})\n\n${this.form.message}`
       );
       window.open(`mailto:burakdemiray09@hotmail.com?subject=${subject}&body=${body}`);
+      trackEvent('contact_form_send');
       this.sent = true;
     }
   }

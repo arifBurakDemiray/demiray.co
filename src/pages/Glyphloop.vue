@@ -15,13 +15,12 @@
       </p>
       <div class="flex flex-wrap gap-3 mb-10">
         <a
-          v-if="playLive"
           :href="playUrl"
           target="_blank"
+          @click="trackEvent('play_store_click', { game: 'glyphloop' })"
           rel="noopener"
           class="px-5 py-2.5 rounded-lg bg-two color-bg font-medium text-sm hover:opacity-90 transition-opacity"
         >Get it on Google Play</a>
-        <span v-else class="px-5 py-2.5 rounded-lg border border-color text-sm opacity-80">Coming soon to Google Play</span>
       </div>
     </div>
 
@@ -64,12 +63,13 @@
 </template>
 
 <script>
+import { trackEvent } from '../analytics';
+
 export default {
   name: 'GlyphloopPage',
   data() {
     return {
       email: 'glyphloop.games@gmail.com',
-      playLive: false,
       playUrl: 'https://play.google.com/store/apps/details?id=com.glyphloop.game',
       features: [
         'Endless levels, the same board for every player, with a new twist every other chapter: locked pieces, wraparound edges, linked pieces and fog',
@@ -83,6 +83,9 @@ export default {
       ],
       screenshots: ['play.jpg', 'chapter.jpg', 'daily.jpg', 'rush.jpg']
     };
+  },
+  methods: {
+    trackEvent
   }
 };
 </script>
