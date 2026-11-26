@@ -11,6 +11,7 @@ import Euxinos from './pages/Euxinos.vue';
 import Glyphloop from './pages/Glyphloop.vue';
 import GlyphloopPrivacy from './pages/GlyphloopPrivacy.vue';
 import GameTerms from './pages/GameTerms.vue';
+import Privacy from './pages/Privacy.vue';
 
 const routes = [
   { path: '/', name: 'Home', component: Home },
@@ -25,7 +26,8 @@ const routes = [
   { path: '/glyphloop', name: 'Glyphloop', component: Glyphloop, meta: { title: 'Glyphloop' } },
   { path: '/glyphloop/privacy', name: 'GlyphloopPrivacy', component: GlyphloopPrivacy, meta: { title: 'Glyphloop Privacy Policy' } },
   { path: '/glyphloop/terms', name: 'GlyphloopTerms', component: GameTerms, props: { slug: 'glyphloop' }, meta: { title: 'Glyphloop Terms of Service' } },
-  { path: '/euxinos', name: 'Euxinos', component: Euxinos, meta: { title: 'euxinos' } }
+  { path: '/euxinos', name: 'Euxinos', component: Euxinos, meta: { title: 'euxinos' } },
+  { path: '/privacy', name: 'Privacy', component: Privacy, meta: { title: 'Privacy Policy' } }
 ];
 
 const router = createRouter({

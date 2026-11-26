@@ -7,7 +7,8 @@
   >
     <div class="max-w-xl mx-auto border border-color rounded-lg p-4 bg-demiray color-d-f text-sm shadow-lg">
       <p class="mb-3 opacity-90">
-        May this site count your visit? It uses Countly analytics to see which pages and links get used. Nothing is used for ads.
+        May this site count your visit? Analytics show which pages and links get used. Nothing is used for ads.
+        <router-link to="/privacy" class="underline hover:hover-color transition-colors">Privacy policy</router-link>
       </p>
       <div class="flex gap-3 justify-end">
         <button
@@ -23,16 +24,15 @@
       </div>
     </div>
   </div>
-  <button
-    v-else-if="state.needed"
-    type="button"
+  <router-link
+    v-else-if="$route.path !== '/privacy'"
+    to="/privacy"
     class="fixed bottom-3 left-3 z-40 text-xs color-d-f opacity-50 hover:opacity-100 transition-opacity"
-    @click="reopen"
-  >Privacy choices</button>
+  >Privacy</router-link>
 </template>
 
 <script>
-import { consentState, grantConsent, denyConsent, openConsentPrompt } from '../analytics';
+import { consentState, grantConsent, denyConsent } from '../analytics';
 
 export default {
   name: 'ConsentBanner',
@@ -41,8 +41,7 @@ export default {
   },
   methods: {
     accept: grantConsent,
-    decline: denyConsent,
-    reopen: openConsentPrompt
+    decline: denyConsent
   }
 };
 </script>

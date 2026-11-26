@@ -4,21 +4,27 @@ const APP_KEY = process.env.VUE_APP_COUNTLY_APP_KEY;
 const SERVER_URL = process.env.VUE_APP_COUNTLY_URL;
 const CONSENT_KEY = 'analytics-consent';
 
-// EU member states, the rest of the EEA, and the UK: analytics there need opt-in consent.
+// EU member states and the rest of the EEA: analytics there need opt-in consent.
 const CONSENT_COUNTRIES = new Set([
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
   'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
-  'IS', 'LI', 'NO', 'GB'
+  'IS', 'LI', 'NO'
 ]);
 
 /**
- * Consent UI state: `needed` when the visitor must opt in (shows the privacy choices
- * link), `prompt` while the consent banner is open.
+ * True when both credentials were set at build time, so analytics can run at all.
  */
-export const consentState = reactive({ needed: false, prompt: false });
+export const analyticsConfigured = Boolean(APP_KEY && SERVER_URL);
+
+/**
+ * Consent UI state: `prompt` while the consent banner is open, `active` while analytics
+ * is running or loading in this browser.
+ */
+export const consentState = reactive({ prompt: false, active: false });
 
 let countly = null;
 let loading = false;
+let wanted = false;
 let currentPath = null;
 
 /**
@@ -77,6 +83,8 @@ function needsConsent() {
  * Downloads and starts Countly once, then records the route the visitor is on.
  */
 function startCountly() {
+  wanted = true;
+  consentState.active = true;
   if (loading) {
     return;
   }
@@ -84,6 +92,10 @@ function startCountly() {
 
   import('countly-sdk-web')
     .then(({ default: Countly }) => {
+      if (!wanted) {
+        loading = false;
+        return;
+      }
       // The heatmap overlay served by the Countly server reads the global instance.
       window.Countly = Countly;
 
@@ -104,6 +116,7 @@ function startCountly() {
     // A blocked or failed chunk only means this visit goes untracked.
     .catch(() => {
       loading = false;
+      consentState.active = false;
     });
 }
 
@@ -127,14 +140,13 @@ function trackView(path) {
  * @param {import('vue-router').Router} router the app router
  */
 export function setupAnalytics(router) {
-  if (!APP_KEY || !SERVER_URL) {
+  if (!analyticsConfigured) {
     return;
   }
   router.afterEach((to) => trackView(to.path));
 
   const choice = readChoice();
   if (choice) {
-    consentState.needed = true;
     if (choice === 'granted') {
       startCountly();
     }
@@ -142,7 +154,6 @@ export function setupAnalytics(router) {
   }
 
   needsConsent().then((needed) => {
-    consentState.needed = needed;
     consentState.prompt = needed;
     if (!needed) {
       startCountly();
@@ -165,19 +176,14 @@ export function grantConsent() {
  */
 export function denyConsent() {
   saveChoice('denied');
+  wanted = false;
   consentState.prompt = false;
+  consentState.active = false;
   if (countly) {
     countly.halt();
     clearCountlyStorage();
     window.location.reload();
   }
-}
-
-/**
- * Reopens the consent banner so the visitor can change their choice.
- */
-export function openConsentPrompt() {
-  consentState.prompt = true;
 }
 
 /**
